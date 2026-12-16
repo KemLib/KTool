@@ -40,7 +40,7 @@ namespace KTool.MainThreadSafe
                     }
                     catch(Exception e)
                     {
-                        Debug.LogError(e);
+                        Debug.LogException(e);
                     }
                 }
             }

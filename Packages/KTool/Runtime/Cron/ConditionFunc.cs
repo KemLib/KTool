@@ -1,4 +1,5 @@
 ﻿using System;
+using Unity.VisualScripting.YamlDotNet.Core.Tokens;
 using UnityEngine;
 
 namespace KTool.Cron
@@ -7,12 +8,14 @@ namespace KTool.Cron
     {
         #region Properties
         private Func<bool> method;
+        private readonly bool targetResult;
         #endregion
 
         #region Construction
-        internal ConditionFunc(Func<bool> method) : base()
+        internal ConditionFunc(Func<bool> method, bool targetResult = true) : base()
         {
             this.method = method;
+            this.targetResult = targetResult;
         }
         #endregion
 
@@ -25,16 +28,17 @@ namespace KTool.Cron
                 return;
             }
             //
-            bool isDone = false;
+            bool result;
             try{
-                isDone = method();
+                result = method();
             }
             catch(Exception ex)
             {
-                Debug.LogError(ex);
+                Debug.LogException(ex);
+                return;
             }
             //
-            if (isDone)
+            if (result == targetResult)
             {
                 SetComplete();
                 method = null;

@@ -252,7 +252,7 @@ namespace KTool.Worker
                     }
                     catch(Exception e)
                     {
-                        Debug.LogError(e);
+                        Debug.LogException(e);
                     }
                 }
             }
@@ -274,7 +274,7 @@ namespace KTool.Worker
                     }
                     catch(Exception e)
                     {
-                        Debug.LogError(e);
+                        Debug.LogException(e);
                     }
                 }
             }
@@ -296,7 +296,7 @@ namespace KTool.Worker
                     }
                     catch(Exception e)
                     {
-                        Debug.LogError(e);
+                        Debug.LogException(e);
                     }
                 }
             }
@@ -318,7 +318,7 @@ namespace KTool.Worker
                     }
                     catch(Exception e)
                     {
-                        Debug.LogError(e);
+                        Debug.LogException(e);
                     }
                 }
             }
@@ -340,7 +340,7 @@ namespace KTool.Worker
                     }
                     catch(Exception e)
                     {
-                        Debug.LogError(e);
+                        Debug.LogException(e);
                     }
                 }
             }

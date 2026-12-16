@@ -8,6 +8,7 @@ namespace KTool.Cron
         #region Properties
         public delegate bool CheckConditionDelegate(T1 state1, T2 state2, T3 state3, T4 state4);
         private CheckConditionDelegate method;
+        private readonly bool targetResult;
         private T1 state1;
         private T2 state2;
         private T3 state3;
@@ -15,13 +16,14 @@ namespace KTool.Cron
         #endregion
 
         #region Construction
-        internal ConditionDelegate(CheckConditionDelegate method, T1 state1, T2 state2, T3 state3, T4 state4) : base()
+        internal ConditionDelegate(CheckConditionDelegate method, T1 state1, T2 state2, T3 state3, T4 state4, bool targetResult = true) : base()
         {
             this.method = method;
             this.state1 = state1;
             this.state2 = state2;
             this.state3 = state3;
             this.state4 = state4;
+            this.targetResult = targetResult;
         }
         #endregion
 
@@ -38,16 +40,17 @@ namespace KTool.Cron
                 return;
             }
             //
-            bool isDone = false;
+            bool result;
             try{
-                isDone = method(state1, state2, state3, state4);
+                result = method(state1, state2, state3, state4);
             }
             catch(Exception ex)
             {
-                Debug.LogError(ex);
+                Debug.LogException(ex);
+                return;
             }
             //
-            if (isDone)
+            if (result == targetResult)
             {
                 SetComplete();
                 method = null;

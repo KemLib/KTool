@@ -249,7 +249,7 @@ namespace KTool.Observer
                     }
                     catch(Exception e)
                     {
-                        Debug.LogError(e);
+                        Debug.LogException(e);
                     }
                 }
             }
@@ -267,7 +267,7 @@ namespace KTool.Observer
                     }
                     catch(Exception e)
                     {
-                        Debug.LogError(e);
+                        Debug.LogException(e);
                     }
                 }
             }
@@ -285,7 +285,7 @@ namespace KTool.Observer
                     }
                     catch(Exception e)
                     {
-                        Debug.LogError(e);
+                        Debug.LogException(e);
                     }
                 }
             }
@@ -303,7 +303,7 @@ namespace KTool.Observer
                     }
                     catch(Exception e)
                     {
-                        Debug.LogError(e);
+                        Debug.LogException(e);
                     }
                 }
             }
@@ -321,7 +321,7 @@ namespace KTool.Observer
                     }
                     catch(Exception e)
                     {
-                        Debug.LogError(e);
+                        Debug.LogException(e);
                     }
                 }
             }

@@ -16,7 +16,7 @@ namespace KTool.Init
         }
 
         [SerializeField]
-        private bool autoInit;
+        private bool autoInit = true;
         [SerializeField]
         private UnityEvent onBegin,
             onProgress,
@@ -54,10 +54,11 @@ namespace KTool.Init
         }
         private void Start()
         {
-            if(Instance == null || Instance.GetEntityId() != GetEntityId())
-                return;
-            if(autoInit)
-                Init();
+            if(Instance == null || Instance.GetEntityId() == GetEntityId())
+            {
+                if(autoInit)
+                    Init();
+            }
         }
         private void Update()
         {
@@ -188,7 +189,7 @@ namespace KTool.Init
             }
             catch(Exception ex)
             {
-                Debug.LogError(ex);
+                Debug.LogException(ex);
                 currentLoadScene = null;
                 Init_Fail();
                 return;

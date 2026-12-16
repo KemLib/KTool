@@ -8,12 +8,14 @@ namespace KTool.Cron
         #region Properties
         public delegate bool CheckConditionDelegate();
         private CheckConditionDelegate method;
+        private readonly bool targetResult;
         #endregion
 
         #region Construction
-        internal ConditionDelegate(CheckConditionDelegate method) : base()
+        internal ConditionDelegate(CheckConditionDelegate method, bool targetResult = true) : base()
         {
             this.method = method;
+            this.targetResult = targetResult;
         }
         #endregion
 
@@ -26,16 +28,17 @@ namespace KTool.Cron
                 return;
             }
             //
-            bool isDone = false;
+            bool result;
             try{
-                isDone = method();
+                result = method();
             }
             catch(Exception ex)
             {
-                Debug.LogError(ex);
+                Debug.LogException(ex);
+                return;
             }
             //
-            if (isDone)
+            if (result == targetResult)
             {
                 SetComplete();
                 method = null;

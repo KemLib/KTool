@@ -5,20 +5,15 @@ namespace KTool.Cron
     public class ConditionAsyncOperation : Condition
     {
         #region Properties
+        private const float TARGET_PROGRESS = 0.9f;
+
         private AsyncOperation asyncOperation;
-        private float targetProgress;
         #endregion
 
         #region Construction
         internal ConditionAsyncOperation(AsyncOperation asyncOperation) : base()
         {
             this.asyncOperation = asyncOperation;
-            targetProgress = -1;
-        }
-        internal ConditionAsyncOperation(AsyncOperation asyncOperation, float tagetProgress) : base()
-        {
-            this.asyncOperation = asyncOperation;
-            this.targetProgress = Mathf.Clamp(tagetProgress, 0, 1);
         }
         #endregion
 
@@ -31,7 +26,7 @@ namespace KTool.Cron
                 return;
             }
             //
-            if (targetProgress <= -1)
+            if (asyncOperation.allowSceneActivation)
             {
                 if (asyncOperation.isDone)
                 {
@@ -41,7 +36,7 @@ namespace KTool.Cron
             }
             else
             {
-                if (asyncOperation.isDone || asyncOperation.progress >= targetProgress)
+                if (asyncOperation.isDone || asyncOperation.progress >= TARGET_PROGRESS)
                 {
                     SetComplete();
                     asyncOperation = null;
@@ -54,10 +49,6 @@ namespace KTool.Cron
         public static Condition Create(AsyncOperation asyncOperation)
         {
             return new ConditionAsyncOperation(asyncOperation);
-        }
-        public static Condition Create(AsyncOperation asyncOperation, float tagetProgress)
-        {
-            return new ConditionAsyncOperation(asyncOperation, tagetProgress);
         }
         #endregion
     }

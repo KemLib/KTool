@@ -56,7 +56,7 @@ namespace KTool.Init
                 }
                 catch(Exception ex)
                 {
-                    Debug.LogError(ex);
+                    Debug.LogException(ex);
                     initTracking = new InitTrackingSource(true, ex.Message);
                 }
                 //

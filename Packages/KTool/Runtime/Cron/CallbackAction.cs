@@ -26,7 +26,7 @@ namespace KTool.Cron
                 }
                 catch(Exception ex)
                 {
-                    Debug.LogError(ex);
+                    Debug.LogException(ex);
                 }
                 onAction = null;
             }
