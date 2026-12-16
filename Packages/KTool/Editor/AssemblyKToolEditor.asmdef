@@ -2,7 +2,8 @@
     "name": "AssemblyKToolEditor",
     "rootNamespace": "",
     "references": [
-        "GUID:e616d9aaf1c02e3489095b6b53e69166"
+        "GUID:e616d9aaf1c02e3489095b6b53e69166",
+        "GUID:fc41c3442e9d397468e0fbfed3029d93"
     ],
     "includePlatforms": [
         "Editor"
