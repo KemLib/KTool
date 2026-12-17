@@ -20,6 +20,6 @@ If you want to use the latest version, replace the URL: <https://github.com/KemL
 - **FileIo**: file read/write library in asset or data.
 - **Cron**: wait for conditions then run callbacks (`CronObject`), see [docs/cron.md](docs/cron.md).
 - **Init**: stepped boot pipeline with progress, timeout, and optional scene chaining (`InitManager` / `InitContainer`), see [docs/init.md](docs/init.md).
-- **MainThreadSafe**: marshal callbacks from any thread onto the Unity main thread (`MainThreadManager`), see [docs/main-thread-safe.md](docs/main-thread-safe.md).
+- **MainThreadSafe**: marshal callbacks from any thread onto the Unity main thread (`MainThreadManager.Add` / `Post`, `IsMain`), see [docs/main-thread-safe.md](docs/main-thread-safe.md).
 - **Observer**: string-key pub/sub event bus (`ObserverManager`), see [docs/observer.md](docs/observer.md).
 - **Worker**: string-key async work fan-out with progress and timeout (`WorkManager`), see [docs/worker.md](docs/worker.md).

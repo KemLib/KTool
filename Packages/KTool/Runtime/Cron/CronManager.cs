@@ -33,7 +33,7 @@ namespace KTool.Cron
 
         private void Awake()
         {
-            if (instance != null && instance.GetEntityId() == GetEntityId())
+            if (instance != null && instance.GetEntityId() != GetEntityId())
             {
                 Destroy(gameObject);
                 return;
