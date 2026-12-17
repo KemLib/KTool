@@ -9,34 +9,37 @@ namespace KTool.Worker
         #region Properties
         private static readonly string GAME_OBJECT_NAME = "KTool_WorkManager";
         private static WorkManager instance;
-        public static WorkManager Instance
-        {
-            get
-            {
-                if(instance == null)
-                {
-                    GameObject newGO = new(GAME_OBJECT_NAME);
-                    newGO.AddComponent<WorkManager>();
-                }
-                return instance;
-            }
-        }
+        public static WorkManager Instance => instance;
         private Dictionary<string, WorkRegistry> dicRegistries = new ();
         private List<WorkState> listStates = new();
         #endregion
 
-        #region Methods Unity        
+        #region Methods Unity
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void Bootstrap()
+        {
+            if (instance != null)
+                return;
+            GameObject go = new(GAME_OBJECT_NAME);
+            DontDestroyOnLoad(go);
+            instance = go.AddComponent<WorkManager>();
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            instance = null;
+        }
+
         private void Awake()
         {
-            if(instance == null)
+            if (instance != null && instance.GetEntityId() == GetEntityId())
             {
-                instance = this;
-                DontDestroyOnLoad(this.gameObject);
+                Destroy(gameObject);
+                return;
             }
-            else
-            {
-                Destroy(this.gameObject);
-            }
+            instance = this;
+            DontDestroyOnLoad(gameObject);
         }
         private void OnDestroy()
         {

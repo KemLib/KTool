@@ -9,34 +9,37 @@ namespace KTool.Observer
         #region Properties
         private static readonly string GAME_OBJECT_NAME = "KTool_ObserverManager";
         private static ObserverManager instance;
-        public static ObserverManager Instance
-        {
-            get
-            {
-                if(instance == null)
-                {
-                    GameObject newGO = new(GAME_OBJECT_NAME);
-                    newGO.AddComponent<ObserverManager>();
-                }
-                return instance;
-            }
-        }
+        public static ObserverManager Instance => instance;
 
         private Dictionary<string, ObserverRegistry> dicRegistries = new ();
         #endregion
 
         #region Methods Unity
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void Bootstrap()
+        {
+            if (instance != null)
+                return;
+            GameObject go = new(GAME_OBJECT_NAME);
+            DontDestroyOnLoad(go);
+            instance = go.AddComponent<ObserverManager>();
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            instance = null;
+        }
+
         private void Awake()
         {
-            if(instance == null)
+            if (instance != null && instance.GetEntityId() == GetEntityId())
             {
-                instance = this;
-                DontDestroyOnLoad(this.gameObject);
+                Destroy(gameObject);
+                return;
             }
-            else
-            {
-                Destroy(this.gameObject);
-            }
+            instance = this;
+            DontDestroyOnLoad(gameObject);
         }
         private void OnDestroy()
         {

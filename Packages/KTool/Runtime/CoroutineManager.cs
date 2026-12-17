@@ -9,37 +9,43 @@ namespace KTool
         private const string GAME_OBJECT_NAME = "KTool_CoroutineManager";
 
         private static CoroutineManager instance;
-        public static CoroutineManager Instance
-        {
-            get
-            {
-                if (instance == null)
-                {
-                    GameObject newObject = new GameObject(GAME_OBJECT_NAME);
-                    DontDestroyOnLoad(newObject);
-                    //
-                    instance = newObject.AddComponent<CoroutineManager>();
-                    instance.Init();
-                }
-                return instance;
-            }
-        }
+        public static CoroutineManager Instance => instance;
         #endregion
 
         #region Unity Event
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void Bootstrap()
+        {
+            if (instance != null)
+                return;
+            GameObject go = new(GAME_OBJECT_NAME);
+            DontDestroyOnLoad(go);
+            instance = go.AddComponent<CoroutineManager>();
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            instance = null;
+        }
+
+        private void Awake()
+        {
+            if (instance != null && instance.GetEntityId() == GetEntityId())
+            {
+                Destroy(gameObject);
+                return;
+            }
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+
         private void OnDestroy()
         {
             if (instance != null && instance.GetEntityId() == GetEntityId())
                 instance = null;
         }
         #endregion
-
-        #region Method
-        private void Init()
-        {
-
-        }
-        #endregion Method
 
         #region Coroutine
         public Coroutine Coroutine_Start(IEnumerator enumerator)

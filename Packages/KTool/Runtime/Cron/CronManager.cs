@@ -9,34 +9,37 @@ namespace KTool.Cron
         private const string GAME_OBJECT_NAME = "KTool_CronManager";
 
         private static CronManager instance;
-        internal static CronManager Instance
-        {
-            get
-            {
-                if (instance == null)
-                {
-                    GameObject newObject = new GameObject(GAME_OBJECT_NAME);
-                    newObject.AddComponent<CronManager>();
-                }
-                return instance;
-            }
-        }
+        internal static CronManager Instance => instance;
 
         private List<CronObject> crons = new();
         #endregion
 
         #region Unity Event
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void Bootstrap()
+        {
+            if (instance != null)
+                return;
+            GameObject go = new(GAME_OBJECT_NAME);
+            DontDestroyOnLoad(go);
+            instance = go.AddComponent<CronManager>();
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            instance = null;
+        }
+
         private void Awake()
         {
-            if(instance == null)
-            {
-                instance = this;
-                DontDestroyOnLoad(gameObject);
-            }
-            else
+            if (instance != null && instance.GetEntityId() == GetEntityId())
             {
                 Destroy(gameObject);
+                return;
             }
+            instance = this;
+            DontDestroyOnLoad(gameObject);
         }
         private void Update()
         {

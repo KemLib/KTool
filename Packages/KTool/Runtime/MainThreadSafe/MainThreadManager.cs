@@ -14,12 +14,21 @@ namespace KTool.MainThreadSafe
         #endregion
 
         #region Methods Unity
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            instance = null;
+        }
+
         private void Awake()
         {
-            if(instance != null)
+            if (instance != null && instance.GetEntityId() == GetEntityId())
             {
-                Destroy(this.gameObject);
+                Destroy(gameObject);
+                return;
             }
+            instance = this;
+            DontDestroyOnLoad(gameObject);
         }
         private void OnDestroy()
         {
@@ -48,7 +57,7 @@ namespace KTool.MainThreadSafe
         #endregion
 
         #region Methods
-        [RuntimeInitializeOnLoadMethod]
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void Init()
         {
             if(instance != null)
