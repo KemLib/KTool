@@ -51,6 +51,42 @@ WorkState state = WorkManager.Instance.Notify(
 WorkManager.Instance.Unregister("LoadLevel", loadLevel);
 ```
 
+## Static facade
+
+`KTool.Worker.KToolWorker` is a static wrapper around `WorkManager.Instance`. Overloads match the instance API (0–4 typed parameters). `Notify` keeps `callback`, `timeout = -1`, and `frameLimit = -1`.
+
+```csharp
+using System;
+using KTool.Worker;
+
+Action<WorkHandler, string> loadLevel = (WorkHandler job, string levelId) =>
+{
+    job.Progress = 1f;
+    job.Success();
+};
+
+KToolWorker.Register("LoadLevel", loadLevel);
+
+WorkState state = KToolWorker.Notify("LoadLevel", "level_01", batch =>
+{
+    if (batch.IsSuccess) { /* all handlers succeeded */ }
+});
+
+if (KToolWorker.TryNotify("LoadLevel", "level_01", batch => { }, out WorkState tryState))
+{
+    /* tryState is the batch WorkState */
+}
+
+KToolWorker.Unregister("LoadLevel", loadLevel);
+```
+
+When `WorkManager.Instance` is null:
+
+- `Register` / `Unregister` / `CheckRegister` / `Notify` call `Debug.LogError("WorkManager is not initialized")`. `CheckRegister` returns `false`; `Notify` returns `null`; the other methods return without forwarding.
+- `TryRegister` / `TryUnregister` / `TryCheckRegister` / `TryNotify` stay silent and return `false`. `TryCheckRegister` sets `isRegistered` to `false`. `TryNotify` sets `workState` to `null`.
+
+When the manager exists, static `Notify` returns the same `WorkState` as the instance API, including an empty batch. `TryNotify` writes that `WorkState` to the `out` parameter and returns `true`.
+
 ## States
 
 `WorkHandler` and `WorkState` share the same outcome model (`StateType`): `Pending` → `Success` / `Canceled` / `Failed` / `Timeout` (terminal; only transitions from `Pending`).
@@ -90,6 +126,10 @@ Aggregate flags (`batch.IsTimeout` / `IsCanceled`) describe the batch. Individua
 |--|--|
 | `Register` / `Unregister` / `CheckRegister` | manage workers by key + signature |
 | `Notify(...)` → `WorkState` | invoke matching workers and wait for completion |
+| `KToolWorker.Register` / `Unregister` / `CheckRegister` | static facade; logs if `WorkManager.Instance` is null |
+| `KToolWorker.Notify(...)` → `WorkState` | static notify; returns `null` if the manager is missing |
+| `KToolWorker.TryRegister` / `TryUnregister` / `TryCheckRegister` | silent; return `false` if the manager is missing |
+| `KToolWorker.TryNotify(..., out WorkState workState)` | silent; `workState` is `null` and the method returns `false` if the manager is missing |
 | `WorkState.ListWorker` | `IReadOnlyList<WorkHandler>` for this batch |
 | `WorkState.IsDone` / `IsSuccess` / `IsFailed` / `IsTimeout` / `IsCanceled` | batch outcome |
 | `WorkState.Progress` / `FrameCount` / `StartTime` | inspect while in flight |
