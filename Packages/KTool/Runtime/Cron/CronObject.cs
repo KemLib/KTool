@@ -122,12 +122,19 @@ namespace KTool.Cron
             }
             return this;
         }
-        public void Run()
+        public bool Run()
         {
             if (isComplete.Value)
-                return;
+                return false;
             //
-            CronManager.Instance.Cron_Add(this);
+            CronManager cronManager = CronManager.Instance;
+            if(cronManager == null)
+                return false;
+            return cronManager.Cron_Add(this);
+        }
+        public void Run(out bool isSuccess)
+        {
+            isSuccess = Run();
         }
         #endregion
     }

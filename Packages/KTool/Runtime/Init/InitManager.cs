@@ -205,7 +205,11 @@ namespace KTool.Init
             CronObject.Create()
                 .Add(ConditionAsyncOperation.Create(currentLoadScene))
                 .Add(CallbackAction.Create(LoadScene_End, sceneName))
-                .Run();
+                .Run(out bool isSuccess);
+            if(!isSuccess)
+            {
+                Debug.LogError("LoadScene_Begin failed: Cron run failed");
+            }
         }
         private void LoadScene_End(string sceneName)
         {

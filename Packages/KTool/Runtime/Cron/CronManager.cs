@@ -70,16 +70,17 @@ namespace KTool.Cron
                     index++;
             }
         }
-        internal void Cron_Add(CronObject cron)
+        internal bool Cron_Add(CronObject cron)
         {
             if (cron == null || cron.IsComplete)
-                return;
+                return false;
             if(crons.Contains(cron))
-                return;
+                return false;
             cron.Update();
             if (cron.IsComplete)
-                return;
+                return true;
             crons.Add(cron);
+            return true;
         }
         #endregion
     }

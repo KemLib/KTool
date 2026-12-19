@@ -109,7 +109,11 @@ namespace KTool.Init
             CronObject.Create()
                 .Add(ConditionDelegate.Create(Init_Update))
                 .Add(CallbackAction.Create(Init_End, callback))
-                .Run();
+                .Run(out bool isSuccess);
+            if(!isSuccess)
+            {
+                Debug.LogError("Init_Begin failed: Cron run failed");
+            }
         }
         private void Init_End(Action<InitContainer> callback)
         {
